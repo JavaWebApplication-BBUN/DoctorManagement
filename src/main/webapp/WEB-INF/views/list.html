@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh Sách Bác Sĩ - UMC Care</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #dddddd; padding: 12px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:hover { background-color: #f1f1f1; }
+        .avatar-img { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; }
+    </style>
+</head>
+<body>
+
+<h2>Danh Sách Bác Sĩ</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên Bác Sĩ</th>
+        <th>Chuyên Khoa</th>
+        <th>Kinh Nghiệm (Năm)</th>
+        <th>Số Điện Thoại</th>
+        <th>Địa Chỉ</th>
+        <th>Ảnh Đại Diện</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="doc : ${doctors}">
+
+        <td th:text="${doc.id}">1</td>
+        <td th:text="${doc.doctorName}">Tên Bác Sĩ</td>
+        <td th:text="${doc.specialty}">Chuyên Khoa</td>
+        <td th:text="${doc.yearsOfExperience}">0</td>
+        <td th:text="${doc.phone}">09xx</td>
+        <td th:text="${doc.address}">Địa chỉ</td>
+        <td>
+            <img th:src="@{/doctor-avatars/{fileName}(fileName=${doc.avatar})}"
+                 th:onerror="|this.onerror=null; this.src='@{/doctor-avatars/avatarDefault.webp}';|"
+                 alt="Avatar"
+                 style="width: 60px; height: 60px; object-fit: cover; border-radius: 50%; border: 1px solid #ddd;"/>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
